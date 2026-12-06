@@ -31,6 +31,24 @@ resource "aws_security_group" "main" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+    # Inbound: Grafana
+  ingress {
+    description = "Grafana on port 3000"
+    from_port   = 3000
+    to_port     = 3000
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+      # Inbound: Prometheus
+  ingress {
+    description = "Prometheus on port 9090"
+    from_port   = 9090
+    to_port     = 9090
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   # Outbound: Allow all traffic
   egress {
     description = "Allow all outbound traffic"
